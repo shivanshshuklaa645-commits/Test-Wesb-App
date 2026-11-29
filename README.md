@@ -1,30 +1,26 @@
-# FORME SOCIAL — Separate pages bundle
+# FORME Ultimate — Social + Fitness
 
-Each page has its own URL and HTML file. All pages share one backend API and shared CSS/JS assets.
+## Run locally
+Requires Node.js 22.22.0 or compatible Node 22 LTS.
+1. Copy `.env.example` to `.env`.
+2. Set a private `JWT_SECRET` (32+ random characters) and `SUPER_ADMIN_EMAIL`.
+3. Run `npm install`
+4. Run `npm start`
+5. Open `http://localhost:3000`
 
-## Pages
-- `/pages/login.html`
-- `/pages/feed.html`
-- `/pages/stories.html`
-- `/pages/explore.html`
-- `/pages/communities.html`
-- `/pages/messages.html`
-- `/pages/profile.html`
-- `/pages/admin.html` (role-protected Super Admin / Admin console)
+## Render
+- Runtime: Node
+- Build command: `npm install`
+- Start command: `npm start`
+- Root directory: blank
+- Node version is pinned by `.node-version` to 22.22.0.
+- Add `JWT_SECRET` and `SUPER_ADMIN_EMAIL` in Render Environment settings.
 
-## Run
-1. Install Node.js 20+
-2. Copy `.env.example` to `.env`
-3. Put a long random JWT_SECRET (32+ characters) in `.env`
-4. Register the account you want to make Super Admin, then set `SUPER_ADMIN_EMAIL` in `.env` to that exact email and restart the server. Only an existing account with that email is promoted.
-5. Run `npm install`
-6. Run `npm start`
-7. Open `http://localhost:3000`
+## Structure
+- `public/index.html`: integrated FORME dashboard and fitness tools.
+- `public/assets/style.css` and `public/assets/app.js`: shared styles and interactive local planner.
+- `public/pages/`: existing social pages and Super Admin page.
+- `server.js`: existing Express API/backend.
 
-Each page can then be opened directly by its route above. The backend and database are shared; don't open the HTML files using file:// because API requests need the running server.
-
-## Page ZIPs
-The individual ZIP files each contain that page plus shared assets and the backend starter. The master ZIP contains everything at once.
-
-## Production note
-This is a functional development starter, not production-ready. This build includes database-backed roles, Super Admin bootstrap by registered email, user suspension/restoration, admin role assignment, report queue, content removal and audit logs. It remains a development starter: add email verification, password recovery, CSRF/session hardening, immutable external audit storage, cloud media storage, HTTPS, backups, privacy controls, security review and deployment configuration before public launch.
+## Important
+This is a development starter, not a production-ready social network. Fitness planner, meal ideas, water log and notes are saved in the current browser using localStorage; they are not synced to the account or server. Social pages use the API. Configure persistent database and upload storage before real users or important data. Do not commit `.env` or secrets to GitHub.
